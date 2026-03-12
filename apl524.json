@@ -1,0 +1,761 @@
+{
+  "course": "APL 524",
+  "title": "Programming Languages",
+  "color": "#6C63FF",
+  "questions": [
+    {
+      "id": 1,
+      "question": "COBOL is the only major compiled language that uses keywords rather than reserved words.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "FORTRAN is the only major compiled language that uses keywords rather than reserved words, not COBOL."
+    },
+    {
+      "id": 2,
+      "question": "In the C statement `int x = 1;` the value of x is bound at:",
+      "type": "mcq",
+      "options": ["Language design time", "Compile time", "Load time", "Run time"],
+      "answer": 1,
+      "explanation": "The literal value 1 is bound to x at compile time."
+    },
+    {
+      "id": 3,
+      "question": "Among the Programming domains mentioned in class is:",
+      "type": "mcq",
+      "options": ["Scientific applications", "Business applications", "Artificial intelligence", "Systems programming", "All of the above"],
+      "answer": 4,
+      "explanation": "All of the above are programming domains covered in class."
+    },
+    {
+      "id": 4,
+      "question": "Programming language readability is adversely affected by the language:",
+      "type": "mcq",
+      "options": ["Being simple", "Supporting too many features", "Having multiplicity of features (redundancy)", "All of the above", "Only b and c"],
+      "answer": 4,
+      "explanation": "Both supporting too many features and having redundancy (multiplicity) adversely affect readability."
+    },
+    {
+      "id": 5,
+      "question": "Heap dynamic lifetime local variables are bound to memory cells before execution begins and remain bound until the program exits.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "That describes static lifetime variables. Heap dynamic variables are allocated and deallocated at runtime via explicit directives."
+    },
+    {
+      "id": 6,
+      "question": "The lifetime of a variable is the time it is bound to a memory cell.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Lifetime is defined as the time during which a variable is bound to a specific memory cell."
+    },
+    {
+      "id": 7,
+      "question": "One of the design motivations for Java was to do away with pointers even though Java is based on C++.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Java intentionally removed explicit pointers for safety and simplicity, despite being heavily influenced by C++."
+    },
+    {
+      "id": 8,
+      "question": "Nestable statically scoped languages allow:",
+      "type": "mcq",
+      "options": ["All the variables of any sub problem to be visible to all other sub problems", "All variables defined at the same level of nesting to be visible to each other", "All unmasked variables of a subprogram's static parents to be visible to it", "None of the above"],
+      "answer": 2,
+      "explanation": "In static scoping, a subprogram can access unmasked variables of its static parent scopes."
+    },
+    {
+      "id": 9,
+      "question": "Keywords and reserved words are just two different names for identical concepts.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "Keywords can be used in contexts different from their intended meaning; reserved words cannot be used as identifiers at all."
+    },
+    {
+      "id": 10,
+      "question": "A stack-dynamic-lifetime variable:",
+      "type": "mcq",
+      "options": ["Is bound to storage before the program starts executing", "Is bound to storage as their declaration statements are elaborated", "Requires indirect addressing (like with BP)", "Both a and c", "Both b and c"],
+      "answer": 4,
+      "explanation": "Stack-dynamic variables are bound during elaboration at runtime and use indirect addressing via the base pointer."
+    },
+    {
+      "id": 11,
+      "question": "Syntax is the form or structure of the expressions, statements and program units of a programming language.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Syntax defines the form and structure; semantics defines the meaning."
+    },
+    {
+      "id": 12,
+      "question": "In the ANTLR rule `Idlist : idname (',',idname)*;`, which is true?",
+      "type": "mcq",
+      "options": ["The RHS is recursive", "The part of the RHS in parenthesis is optional", "The part of the RHS in parenthesis can be repeated", "All of the above", "Only b and c"],
+      "answer": 4,
+      "explanation": "The * means the group is both optional (zero or more times) and repeatable. The rule is not recursive."
+    },
+    {
+      "id": 13,
+      "question": "In the ANTLR rule `Input : 'INPUT' inputList;`, which is true?",
+      "type": "mcq",
+      "options": ["INPUT is a terminal symbol", "inputList is a terminal symbol", "input is a terminal symbol", "All of the above", "Both b and c"],
+      "answer": 0,
+      "explanation": "'INPUT' (in quotes) is a terminal symbol. inputList is a nonterminal."
+    },
+    {
+      "id": 14,
+      "question": "The value 01010101 in decimal base 10 is:",
+      "type": "mcq",
+      "options": ["53", "64", "75", "85", "-44"],
+      "answer": 3,
+      "explanation": "01010101 binary = 64+16+4+1 = 85 decimal."
+    },
+    {
+      "id": 15,
+      "question": "The 2's complement of 127 as an 8-bit number is:",
+      "type": "mcq",
+      "options": ["10000001", "10000000", "11111111", "None of the above"],
+      "answer": 0,
+      "explanation": "127 = 01111111. Flip bits: 10000000. Add 1: 10000001."
+    },
+    {
+      "id": 16,
+      "question": "A _____ specifies the types and size of variables and a _____ causes actual storage (memory) allocation.",
+      "type": "mcq",
+      "options": ["Declaration, definition", "Definition, declaration", "Named constant, global variable"],
+      "answer": 0,
+      "explanation": "A declaration specifies type/size; a definition causes actual memory allocation."
+    },
+    {
+      "id": 17,
+      "question": "Sign magnitude signed numbers use the most significant bit as the sign.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In sign-magnitude representation, the MSB (most significant bit) indicates the sign: 0 for positive, 1 for negative."
+    },
+    {
+      "id": 18,
+      "question": "In FORTRAN, by implicit declaration, any undeclared variable starting with I, J, K, L, M or N is integer by default.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "This is FORTRAN's implicit typing rule — variables starting with I through N are implicitly integer."
+    },
+    {
+      "id": 19,
+      "question": "A grammar that generates a sentential form for which there are two or more distinct parse trees is said to be ambiguous.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Ambiguity in a grammar means a single string can be derived via two or more distinct parse trees."
+    },
+    {
+      "id": 20,
+      "question": "Which implementation method produces, in general, faster code?",
+      "type": "mcq",
+      "options": ["Compilation", "Interpretation", "Hybrid (mixed compilation and interpretation)", "None of the above"],
+      "answer": 0,
+      "explanation": "Compilation produces faster code because the translation happens once before execution, unlike interpretation which translates at runtime."
+    },
+    {
+      "id": 21,
+      "question": "BCD:",
+      "type": "mcq",
+      "options": ["Stands for Binary Coded Decimal", "Can encode two digits per byte", "Is an oddity of COBOL", "All of the above", "Only a and b"],
+      "answer": 4,
+      "explanation": "BCD stands for Binary Coded Decimal and encodes two decimal digits per byte (packed BCD). It is used in COBOL but not exclusively."
+    },
+    {
+      "id": 22,
+      "question": "The Java enumeration type:",
+      "type": "mcq",
+      "options": ["Implicitly subtypes the Java class Enum", "Can have data members, constructors and methods", "Can have floating point values", "All of the above", "Only a and b"],
+      "answer": 4,
+      "explanation": "Java enums implicitly extend java.lang.Enum and can have data members, constructors and methods, but NOT floating point enum values."
+    },
+    {
+      "id": 23,
+      "question": "An array in which the subscript ranges are statically bound, but the allocation is done at declaration elaboration time during execution is a:",
+      "type": "mcq",
+      "options": ["Static array", "Fixed stack-dynamic array", "Stack-dynamic array", "Heap-dynamic array"],
+      "answer": 1,
+      "explanation": "Fixed stack-dynamic arrays have statically bound subscript ranges but are allocated at declaration elaboration time on the stack."
+    },
+    {
+      "id": 24,
+      "question": "A(n) _____ is an unordered collection of data elements that are indexed by an equal number of values called keys.",
+      "type": "mcq",
+      "options": ["1-d array", "Linked list", "Stack", "Associative array"],
+      "answer": 3,
+      "explanation": "An associative array (also called a hash map or dictionary) stores key-value pairs where elements are accessed by keys."
+    },
+    {
+      "id": 25,
+      "question": "In the code snippet for function x(int a, int b), which statement is false regarding the runtime stack when executing `if(a+b)`?",
+      "type": "mcq",
+      "options": ["D is on the stack when x executes instruction (if(a+b))", "B is on the stack when x executes instruction (if(a+b))", "C is on the stack when x executes instruction (if(a+b))", "All the statements are false", "None of the statements are false (All true)"],
+      "answer": 2,
+      "explanation": "C is declared inside the if block, so it is NOT on the stack when evaluating the if condition. A, B, and D are all on the stack."
+    },
+    {
+      "id": 26,
+      "question": "The only major compiled language that uses keywords rather than reserved words is:",
+      "type": "mcq",
+      "options": ["COBOL", "Ada", "Java", "C++", "None of the above (it's FORTRAN)"],
+      "answer": 4,
+      "explanation": "FORTRAN is the only major compiled language using keywords rather than reserved words."
+    },
+    {
+      "id": 27,
+      "question": "The referencing environment of a statement is the collection of all names that are visible in the statement.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "The referencing environment includes all variables visible at a given point in the program."
+    },
+    {
+      "id": 28,
+      "question": "In Java, all objects are heap-dynamic.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In Java, all class instances (objects) are allocated in the heap and referenced through reference variables."
+    },
+    {
+      "id": 29,
+      "question": "In the Java statement `int x = 0;` the value of x is bound at:",
+      "type": "mcq",
+      "options": ["Language design time", "Compile time", "Load time", "Run time"],
+      "answer": 1,
+      "explanation": "The literal value 0 is bound to x at compile time."
+    },
+    {
+      "id": 30,
+      "question": "The binding of the = to the semantic of variable assignment was done at:",
+      "type": "mcq",
+      "options": ["Language design time", "Compile time", "Load time", "Run time"],
+      "answer": 0,
+      "explanation": "The meaning of the = operator as assignment is fixed at language design time."
+    },
+    {
+      "id": 31,
+      "question": "The type `int` was bound to x at:",
+      "type": "mcq",
+      "options": ["Language design time", "Compile time", "Load time", "Run time"],
+      "answer": 1,
+      "explanation": "In a statically typed language like Java, the type is bound at compile time."
+    },
+    {
+      "id": 32,
+      "question": "Static lifetime variables are bound to memory cells _____ execution begins and remains bound until _____.",
+      "type": "mcq",
+      "options": ["Before, the declaring subroutine exits", "Before, the program exits", "During, the declaring subroutine exits", "During, the program exits"],
+      "answer": 1,
+      "explanation": "Static variables are bound before execution begins and remain bound for the entire lifetime of the program."
+    },
+    {
+      "id": 33,
+      "question": "In BNF grammar, terminal symbols are:",
+      "type": "mcq",
+      "options": ["Already reduced", "Simply consumed as input", "Needing to be reduced", "Only a and b", "Only b and c"],
+      "answer": 3,
+      "explanation": "Terminal symbols are already in their final form (already reduced) and are consumed as input tokens."
+    },
+    {
+      "id": 34,
+      "question": "BNF is a way of describing a Context-Free Grammar (CFG).",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "BNF (Backus-Naur Form) is indeed a notation for describing context-free grammars."
+    },
+    {
+      "id": 35,
+      "question": "In `void SomeOP(int x){int y;}` both x and y are stack-dynamic variables (Assume Java or C++).",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Both parameters and local variables in a method/function are stack-dynamic — allocated on the stack when the function is called."
+    },
+    {
+      "id": 36,
+      "question": "In C++ and Java the scope of all local variables in methods is:",
+      "type": "mcq",
+      "options": ["From the beginning of the defining method to its end", "The entire class that defines the method", "From their declarations to the end of the defining method", "From their declarations to the end of the defining block"],
+      "answer": 3,
+      "explanation": "Local variables are scoped from their declaration to the end of the enclosing block."
+    },
+    {
+      "id": 37,
+      "question": "Explicit heap-dynamic lifetime variables are created by programming directives such as new or malloc.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Explicit heap-dynamic variables are created with explicit allocation calls like new (Java/C++) or malloc (C)."
+    },
+    {
+      "id": 38,
+      "question": "A sentence is a string of characters over some alphabet.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In formal language theory, a sentence is a string of characters (or symbols) over an alphabet."
+    },
+    {
+      "id": 39,
+      "question": "Java does not support which scope?",
+      "type": "mcq",
+      "options": ["Global scope", "Class scope", "Method scope", "Block scope", "Package scope"],
+      "answer": 0,
+      "explanation": "Java does not have true global scope. The closest equivalent is class/static scope."
+    },
+    {
+      "id": 40,
+      "question": "BNF means:",
+      "type": "mcq",
+      "options": ["Binary Neutral Format", "Big Number Form", "Biggles-Fermat Form", "Backus-Naur Form", "None of the above"],
+      "answer": 3,
+      "explanation": "BNF stands for Backus-Naur Form, named after John Backus and Peter Naur."
+    },
+    {
+      "id": 41,
+      "question": "Keywords differ from reserved words in that keywords can be used in a context which may be different from its intended meaning in the language.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Keywords are context-sensitive and can potentially be used as identifiers; reserved words are completely off-limits as identifiers."
+    },
+    {
+      "id": 42,
+      "question": "In BNF grammar, terminal symbols are symbols in a rule that are already reduced and non-terminals are symbols that need to be reduced, i.e. replaced.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "This is the correct definition: terminals are already in final form; non-terminals need further derivation."
+    },
+    {
+      "id": 43,
+      "question": "In `int main() { int *p = new int; return 0;}` the variable pointed to by p is an explicit heap-dynamic lifetime variable.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Memory allocated with `new` is placed on the heap and must be explicitly managed — making it explicit heap-dynamic."
+    },
+    {
+      "id": 44,
+      "question": "In `int main() { int *p = new int; return 0;}`, p is:",
+      "type": "mcq",
+      "options": ["An explicit heap-dynamic lifetime variable", "A stack dynamic variable", "A pointer to a value in the heap", "Both a and c", "Both b and c"],
+      "answer": 4,
+      "explanation": "The pointer p itself is stack-dynamic (local variable), and it points to a value in the heap."
+    },
+    {
+      "id": 45,
+      "question": "Blocks in C-based languages (C, C++, Java) are simply compound statements surrounded by { and } that create a nested scope inside another scope.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Blocks delimited by curly braces create a new nested scope in C-based languages."
+    },
+    {
+      "id": 46,
+      "question": "In C, we first declare an int*, then assign it via malloc, then without explicitly deallocating the pointer, assign it another value from malloc. What did we create?",
+      "type": "mcq",
+      "options": ["Stack overflow", "A dangling pointer", "A lost heap-dynamic variable", "A target for automatic garbage collection"],
+      "answer": 2,
+      "explanation": "When we lose the only pointer to heap-allocated memory without freeing it, we create a memory leak — a lost heap-dynamic variable."
+    },
+    {
+      "id": 47,
+      "question": "A type in which each value has a predefined predecessor and successor.",
+      "type": "mcq",
+      "options": ["Ordinal type", "Ordered type", "Inordinate type", "Oriented type"],
+      "answer": 0,
+      "explanation": "An ordinal type has discrete values with defined predecessors and successors (e.g., integer, boolean, enumeration)."
+    },
+    {
+      "id": 48,
+      "question": "Signed magnitude method for representing integer values has two distinct representations of zero.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In sign-magnitude, both +0 (00000000) and -0 (10000000) are valid representations of zero."
+    },
+    {
+      "id": 49,
+      "question": "A subprogram has a single entry point.",
+      "type": "mcq",
+      "options": ["Classes", "Coroutines", "Subprograms", "COBOL records"],
+      "answer": 2,
+      "explanation": "A subprogram (function/procedure) has a single entry point. Coroutines have multiple entry points."
+    },
+    {
+      "id": 50,
+      "question": "A possibly heterogeneous aggregate of data elements in which the individual elements are identified by names is a:",
+      "type": "mcq",
+      "options": ["Union", "Discriminator", "Constrained variant", "Record"],
+      "answer": 3,
+      "explanation": "A record (struct in C) is a heterogeneous aggregate where fields are identified by name."
+    },
+    {
+      "id": 51,
+      "question": "A type whose variables are allowed to store different type values at different times during execution is a:",
+      "type": "mcq",
+      "options": ["Record", "Enumeration type", "Union", "Pointer type"],
+      "answer": 2,
+      "explanation": "A union allows a variable to hold different types at different times, sharing the same memory location."
+    },
+    {
+      "id": 52,
+      "question": "Which is NOT a parameter passing technique?",
+      "type": "mcq",
+      "options": ["Pass by value", "Pass by alignment", "Pass by result", "Pass by value-result", "Pass by reference"],
+      "answer": 1,
+      "explanation": "Pass by alignment is not a parameter passing technique. The standard methods are value, result, value-result, reference, and name."
+    },
+    {
+      "id": 53,
+      "question": "In Pascal, array subscripts can be any ordinal type, including integer, character and Boolean.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Pascal allows any ordinal type (integer, char, boolean, enumeration) as array subscripts, which is more flexible than C."
+    },
+    {
+      "id": 54,
+      "question": "Which of the following is an Ada for loop?",
+      "type": "mcq",
+      "options": ["DO 20 I = 1, 30, 5", "FOR I = 1 to 30 DO", "FOR I IN [1..30] LOOP", "for (I = 1; i<=30; i++)"],
+      "answer": 2,
+      "explanation": "Ada for loop syntax uses IN and LOOP keywords: FOR I IN 1..30 LOOP."
+    },
+    {
+      "id": 55,
+      "question": "An implicit type conversion (e.g., int to float) that occurs in an assignment, expression or parameter is called:",
+      "type": "mcq",
+      "options": ["Crossover", "Coercion", "Type cast", "Corruption"],
+      "answer": 1,
+      "explanation": "Implicit type conversion is called coercion. Explicit type conversion is called casting."
+    },
+    {
+      "id": 56,
+      "question": "In Ada, the for loop variable is undefined after the loop terminates.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In Ada, the loop control variable is local to the loop and does not exist outside it."
+    },
+    {
+      "id": 57,
+      "question": "In C, a for loop's start, stop and step values may all be omitted.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In C, all three expressions in for(;;) can be omitted, resulting in an infinite loop."
+    },
+    {
+      "id": 58,
+      "question": "In C, pointer variables are implicitly dereferenced when passed as parameters.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "Pointers in C are NOT implicitly dereferenced. You must use * to explicitly dereference them."
+    },
+    {
+      "id": 59,
+      "question": "In C++, if a pointer is assigned to a dynamic variable and the dynamic variable is deallocated, a dangling pointer is created.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "When a dynamic variable is freed (delete/free) but the pointer still holds its old address, the result is a dangling pointer."
+    },
+    {
+      "id": 60,
+      "question": "Precedence and associativity rules can be overridden with:",
+      "type": "mcq",
+      "options": ["Compiler directives", "Operator overloading", "Parenthesis", "Expression rearranging", "Wishful thinking"],
+      "answer": 2,
+      "explanation": "Parentheses are the standard way to override default precedence and associativity rules."
+    },
+    {
+      "id": 61,
+      "question": "Enumeration types are implemented as integers.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Enumeration types are internally represented as integers in most languages."
+    },
+    {
+      "id": 62,
+      "question": "An array is an aggregate of homogeneous data elements in which an individual element is identified by its position in the aggregate, relative to the first element.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Arrays store elements of the same type and use index/position to access individual elements."
+    },
+    {
+      "id": 63,
+      "question": "In the dangling else: `if (sum == 0) if(count == 0) result = 0; else result = 1;` — the else pairs with:",
+      "type": "mcq",
+      "options": ["The first if", "The second if", "The pairing results from a semantic rule, not a syntactic rule", "Both b and c"],
+      "answer": 3,
+      "explanation": "The else pairs with the nearest preceding if (second if) — this is a syntactic rule in C-based languages."
+    },
+    {
+      "id": 64,
+      "question": "Which language supports nesting of subroutines?",
+      "type": "mcq",
+      "options": ["C++", "Java", "Ada", "C#"],
+      "answer": 2,
+      "explanation": "Ada supports nested subprograms. C++, Java, and C# do not allow functions defined inside other functions."
+    },
+    {
+      "id": 65,
+      "question": "Which language still supports implicit declaration?",
+      "type": "mcq",
+      "options": ["C++", "COBOL", "FORTRAN", "Java"],
+      "answer": 2,
+      "explanation": "FORTRAN still supports implicit declaration where undeclared variables beginning with I-N are integers."
+    },
+    {
+      "id": 66,
+      "question": "The COBOLs, FORTRANs and C of the world are imperative languages.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "COBOL, FORTRAN, and C are all imperative (procedural) languages."
+    },
+    {
+      "id": 67,
+      "question": "Which is a means of representing signed integers in a programming language?",
+      "type": "mcq",
+      "options": ["Sign magnitude", "One's complement", "Two's complement", "All of the above", "Only a and b", "Only b and c"],
+      "answer": 3,
+      "explanation": "All three — sign magnitude, one's complement, and two's complement — are methods for representing signed integers."
+    },
+    {
+      "id": 68,
+      "question": "In the programming languages from the 1980s and after, a primary influence on language design is:",
+      "type": "mcq",
+      "options": ["The native architecture of some computer's hardware", "Direct applicability to some application domain", "Data abstraction", "Object-oriented programming", "All of the above"],
+      "answer": 4,
+      "explanation": "All of these factors influenced language design in the 1980s and beyond."
+    },
+    {
+      "id": 69,
+      "question": "Most modern imperative languages are based on features originally in:",
+      "type": "mcq",
+      "options": ["COBOL", "ALGOL 60", "BASIC", "C", "PL/I"],
+      "answer": 1,
+      "explanation": "ALGOL 60 introduced many features (block structure, recursion, etc.) that modern imperative languages are based on."
+    },
+    {
+      "id": 70,
+      "question": "FORTRAN was the first business programming language.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "COBOL was designed as the first business programming language. FORTRAN was designed for scientific computation."
+    },
+    {
+      "id": 71,
+      "question": "In LISP, the CAR instruction returns the first element of a list.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "CAR returns the first element (head) of a list; CDR returns the rest of the list (tail)."
+    },
+    {
+      "id": 72,
+      "question": "A grammar is a BNF description or collection of rules describing a language.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "A grammar is precisely a collection of BNF rules (productions) that describe the syntax of a language."
+    },
+    {
+      "id": 73,
+      "question": "For a programming language to be reliable it must do type checking.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Type checking is a key reliability feature — it catches type errors before or during execution."
+    },
+    {
+      "id": 74,
+      "question": "An example of a language design trade-off is reliability versus cost of execution.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "More reliability features (type checking, bounds checking) add runtime cost — a classic design trade-off."
+    },
+    {
+      "id": 75,
+      "question": "In early programming languages, a major influence on language design was the target computer's hardware processor.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Early languages like FORTRAN were heavily influenced by the hardware architecture of the machines they ran on."
+    },
+    {
+      "id": 76,
+      "question": "Explicit heap-dynamic lifetime variables in `int main() { int *p = new int; return 0;}` — p is:",
+      "type": "mcq",
+      "options": ["An explicit heap-dynamic lifetime variable", "A stack dynamic variable", "A pointer to a value in the heap", "Both a and c", "Both b and c"],
+      "answer": 4,
+      "explanation": "p itself is a stack-dynamic variable (local var), and it points to a heap-dynamic value."
+    },
+    {
+      "id": 77,
+      "question": "The most common way to implement static scoping in languages that allow nested subprograms is:",
+      "type": "mcq",
+      "options": ["Static chaining", "Dynamic chaining", "Recursion", "None of the above"],
+      "answer": 0,
+      "explanation": "Static chains (pointers to the activation records of static parent scopes) are the standard implementation."
+    },
+    {
+      "id": 78,
+      "question": "Explicit type conversion is often called casting.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Casting (e.g., (int)x in C) is explicit type conversion, as opposed to implicit coercion."
+    },
+    {
+      "id": 79,
+      "question": "The collection of dynamic links in the runtime stack at a given time is called the dynamic chain, or call chain.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Dynamic links connect activation records in call order, forming the dynamic chain."
+    },
+    {
+      "id": 80,
+      "question": "In MS-DOS assembler, the dynamic link is:",
+      "type": "mcq",
+      "options": ["Non-existent", "Just the value of the BP pushed onto the stack", "The return address of the caller"],
+      "answer": 1,
+      "explanation": "In MASM, the dynamic link is the saved value of BP (base pointer) from the previous activation record."
+    },
+    {
+      "id": 81,
+      "question": "Variables defined in a C block are:",
+      "type": "mcq",
+      "options": ["Created when the enclosing function is called", "On the stack just like parameters and local variables of the function", "Created when the block is entered", "All of the above", "Only b and c"],
+      "answer": 4,
+      "explanation": "Block variables in C are on the stack (b) and are created when the block is entered (c)."
+    },
+    {
+      "id": 82,
+      "question": "Which language does not support functional recursion?",
+      "type": "mcq",
+      "options": ["Ada 83", "C-89", "FORTRAN 77", "Ruby"],
+      "answer": 2,
+      "explanation": "FORTRAN 77 does not support recursion. Later versions do."
+    },
+    {
+      "id": 83,
+      "question": "Pass-by-reference provides the access path to the cell storing the actual parameter.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Pass-by-reference passes the address of the actual parameter, giving the callee direct access to the caller's variable."
+    },
+    {
+      "id": 84,
+      "question": "In C, for the statement `for (expr;expr;expr)`, if the middle (second) expression is absent the result is an infinite loop.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In C, omitting the condition in a for loop (middle expression) results in an infinite loop — no termination check."
+    },
+    {
+      "id": 85,
+      "question": "In `if(!A||B||C)`, assuming short-circuit evaluation and A=true, the result is known:",
+      "type": "mcq",
+      "options": ["After evaluating A", "After evaluating B (assuming A was evaluated)", "After evaluating C (assuming A and B were evaluated)", "After the ! is evaluated"],
+      "answer": 3,
+      "explanation": "!A = !true = false. Since || needs true to short circuit, we evaluate !A first, get false, then continue to B."
+    },
+    {
+      "id": 86,
+      "question": "The activation record instances of all of the static ancestors must be on the stack when variables in them are referenced by nested subprograms.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "For static scoping with nested subprograms, ancestor activation records must be present on the stack for variable access."
+    },
+    {
+      "id": 87,
+      "question": "Procedures are subprograms that cannot return a value via its name (i.e., x = f();).",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Procedures don't return values via their name. Functions do."
+    },
+    {
+      "id": 88,
+      "question": "Functions are subprograms that can return a value via its name (i.e., x = f();).",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Functions return values via their name and can be used in expressions."
+    },
+    {
+      "id": 89,
+      "question": "A subprogram declaration provides the protocol of a subprogram, but no body.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "A declaration (prototype) specifies the subprogram's name, return type, and parameters without the implementation body."
+    },
+    {
+      "id": 90,
+      "question": "In Java, primitive parameters are passed by:",
+      "type": "mcq",
+      "options": ["Some, reference", "Some, keyword", "All, reference", "All, value"],
+      "answer": 3,
+      "explanation": "In Java, ALL primitive parameters are passed by value. Object references are also passed by value (the reference is copied)."
+    },
+    {
+      "id": 91,
+      "question": "In Ada, the encapsulation construct:",
+      "type": "mcq",
+      "options": ["Is called a package", "Provides information hiding", "Has an interface and an implementation", "All of the above", "Only a and b"],
+      "answer": 3,
+      "explanation": "Ada's package provides all three: encapsulation, information hiding, and separate interface (spec) and implementation (body)."
+    },
+    {
+      "id": 92,
+      "question": "Constructors in OO languages such as C++ and Java actually allocate memory for the object instance they are creating.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "Constructors initialize objects but do not allocate memory. Memory is allocated by `new` before the constructor is called."
+    },
+    {
+      "id": 93,
+      "question": "C++ destructors:",
+      "type": "mcq",
+      "options": ["Are implicitly called when the lifetime of its class instance ends", "Can be called explicitly", "Are often used to deallocate heap-dynamic data declared by the class", "Are named ~classname", "All of the above"],
+      "answer": 4,
+      "explanation": "All statements about C++ destructors are true."
+    },
+    {
+      "id": 94,
+      "question": "All Java class instances (objects) are allocated in the heap and are referenced by reference variables.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "In Java, all objects live on the heap and Java variables hold references to them, never the objects directly."
+    },
+    {
+      "id": 95,
+      "question": "Which of the following is an invalid C++ class declaration, assuming MyClass exists?",
+      "type": "mcq",
+      "options": ["Static MyClass smc", "MyClass me", "MyClass* pmc = new MyClass()", "All are invalid", "None are invalid"],
+      "answer": 4,
+      "explanation": "All three declarations are valid in C++."
+    },
+    {
+      "id": 96,
+      "question": "In Ruby, all data members of a class are private and cannot be changed.",
+      "type": "tf",
+      "answer": "false",
+      "explanation": "In Ruby, all instance variables are private by default, but accessor methods (attr_accessor) can make them accessible."
+    },
+    {
+      "id": 97,
+      "question": "C++ is a _____ of C.",
+      "type": "mcq",
+      "options": ["A superset", "A subset", "A derivative", "The illegitimate child"],
+      "answer": 0,
+      "explanation": "C++ is a superset of C — valid C programs are (largely) valid C++ programs."
+    },
+    {
+      "id": 98,
+      "question": "Tokens of a programming language are typically described by:",
+      "type": "mcq",
+      "options": ["Regular grammars", "Context-free grammars"],
+      "answer": 0,
+      "explanation": "Tokens/lexemes are described by regular grammars (regular expressions). Syntax is described by context-free grammars."
+    },
+    {
+      "id": 99,
+      "question": "COBOL was:",
+      "type": "mcq",
+      "options": ["Designed primarily by Grace Hopper", "Meant to be a business programming language", "The first language to have local variables for subroutines", "All", "Only a and b"],
+      "answer": 4,
+      "explanation": "COBOL was designed primarily by Grace Hopper and meant for business. ALGOL 60 was the first with local variables."
+    },
+    {
+      "id": 100,
+      "question": "Simula 67 had a data structure called a class.",
+      "type": "tf",
+      "answer": "true",
+      "explanation": "Simula 67 introduced the concept of classes and objects, making it the first OO language."
+    }
+  ]
+}

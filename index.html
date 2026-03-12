@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Quiz Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #151820;
+      --surface2:  #1c2030;
+      --border:    #252a3a;
+      --text:      #e8eaf0;
+      --muted:     #6b7280;
+      --accent-a:  #6C63FF;
+      --accent-b:  #FF6584;
+      --correct:   #34d399;
+      --wrong:     #f87171;
+      --radius:    14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── SCREENS ── */
+    .screen { display: none; min-height: 100vh; position: relative; z-index: 1; }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+    /* ════════════════════════════
+       HOME SCREEN
+    ════════════════════════════ */
+    #home {
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .home-inner {
+      width: 100%;
+      max-width: 860px;
+      animation: fadeUp .6s ease both;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .logo-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 22px;
+    }
+    .logo-text {
+      font-size: 13px;
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent-a) 0%, var(--accent-b) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* course cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent-a));
+      border-radius: 3px 3px 0 0;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+      border-color: var(--card-accent, var(--accent-a));
+    }
+
+    .card-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent-a));
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .card-meta {
+      display: flex;
+      gap: 20px;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--accent-a));
+    }
+    .meta-label {
+      font-size: .75rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* mode buttons */
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .btn-mode {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .btn-mode:hover, .btn-mode.primary {
+      background: var(--card-accent, var(--accent-a));
+      border-color: var(--card-accent, var(--accent-a));
+      color: #fff;
+    }
+
+    /* ════════════════════════════
+       QUIZ SCREEN
+    ════════════════════════════ */
+    #quiz {
+      padding: 0;
+      justify-content: flex-start;
+    }
+
+    /* top bar */
+    .quiz-topbar {
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .btn-back {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      font-size: .85rem;
+      transition: color .15s, border-color .15s;
+    }
+    .btn-back:hover { color: var(--text); border-color: var(--text); }
+
+    .topbar-info { flex: 1; }
+    .topbar-course {
+      font-size: .75rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .topbar-mode {
+      font-size: .95rem;
+      font-weight: 600;
+    }
+    .topbar-counter {
+      font-family: 'DM Mono', monospace;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    /* progress bar */
+    .progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      transition: width .4s ease;
+    }
+
+    /* question area */
+    .quiz-body {
+      width: 100%;
+      max-width: 720px;
+      padding: 48px 24px;
+      flex: 1;
+    }
+
+    .q-number {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+    .q-text code {
+      font-family: 'DM Mono', monospace;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: .95em;
+    }
+
+    /* options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, transform .1s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface2);
+      border-color: var(--accent-a);
+      transform: translateX(4px);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      color: var(--muted);
+      min-width: 20px;
+    }
+
+    .option-btn.correct {
+      background: rgba(52,211,153,.12);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+    .option-btn.correct .option-letter { color: var(--correct); }
+    .option-btn.wrong {
+      background: rgba(248,113,113,.12);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+    .option-btn.wrong .option-letter { color: var(--wrong); }
+
+    /* TF buttons */
+    .tf-row {
+      display: flex;
+      gap: 14px;
+    }
+    .tf-btn {
+      flex: 1;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .tf-btn:hover:not(:disabled) {
+      background: var(--surface2);
+      border-color: var(--accent-a);
+    }
+    .tf-btn:disabled { cursor: default; }
+    .tf-btn.correct {
+      background: rgba(52,211,153,.15);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+    .tf-btn.wrong {
+      background: rgba(248,113,113,.15);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+
+    /* explanation box */
+    .explanation-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-a);
+      border-radius: var(--radius);
+      font-size: .95rem;
+      line-height: 1.7;
+      color: var(--muted);
+      animation: fadeUp .3s ease both;
+    }
+    .explanation-box strong { color: var(--text); }
+
+    /* next button */
+    .btn-next {
+      margin-top: 28px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s, transform .15s;
+      animation: fadeUp .3s ease .1s both;
+    }
+    .btn-next:hover { opacity: .9; transform: translateY(-2px); }
+
+    /* score sidebar (study mode) */
+    .score-pill {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 12px 22px;
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+      z-index: 20;
+    }
+    .score-correct { color: var(--correct); }
+    .score-wrong   { color: var(--wrong); }
+
+    /* ════════════════════════════
+       RESULTS SCREEN
+    ════════════════════════════ */
+    #results {
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .results-inner {
+      width: 100%; max-width: 640px;
+      animation: fadeUp .5s ease both;
+      text-align: center;
+    }
+    .results-grade {
+      font-size: 6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .results-label {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .results-sub {
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .results-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .stat-val {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: .75rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .results-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s, transform .15s;
+    }
+    .btn-primary:hover { opacity: .9; transform: translateY(-2px); }
+    .btn-secondary {
+      padding: 14px 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-secondary:hover { background: var(--surface2); border-color: var(--accent-a); }
+
+    /* review list */
+    .review-section {
+      margin-top: 40px;
+      text-align: left;
+    }
+    .review-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 10px;
+    }
+    .review-item.r-correct { border-left: 3px solid var(--correct); }
+    .review-item.r-wrong   { border-left: 3px solid var(--wrong); }
+    .review-q { font-size: .95rem; margin-bottom: 8px; line-height: 1.5; }
+    .review-ans {
+      font-size: .85rem;
+      font-family: 'DM Mono', monospace;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .r-your { color: var(--wrong); }
+    .r-correct-ans { color: var(--correct); }
+
+    /* ── animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 480px) {
+      .results-stats { grid-template-columns: 1fr 1fr; }
+      .quiz-topbar { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="home" class="screen active">
+  <div class="home-inner">
+    <div class="logo-row">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">Quiz Hub</div>
+    </div>
+    <h1>Master your<br><span>coursework.</span></h1>
+    <p class="subtitle">Flashcard-style quizzes for your courses. Get instant feedback, track your score, and review what you missed.</p>
+
+    <div class="cards-grid" id="cards-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="quiz" class="screen">
+  <div class="quiz-topbar">
+    <button class="btn-back" onclick="goHome()">← Back</button>
+    <div class="topbar-info">
+      <div class="topbar-course" id="tb-course"></div>
+      <div class="topbar-mode" id="tb-mode"></div>
+    </div>
+    <div class="topbar-counter" id="tb-counter"></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <div class="quiz-body" id="quiz-body">
+    <!-- injected by JS -->
+  </div>
+  <div class="score-pill" id="score-pill">
+    <span class="score-correct" id="sp-correct">✓ 0</span>
+    <span style="color:var(--border)">|</span>
+    <span class="score-wrong"   id="sp-wrong">✗ 0</span>
+  </div>
+</div>
+
+<!-- ══════════ RESULTS ══════════ -->
+<div id="results" class="screen">
+  <div class="results-inner" id="results-inner">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  DATA LOADING
+// ─────────────────────────────────────────────
+const COURSES = [
+  { file: 'data/apl524.json', accent: '#6C63FF' },
+  { file: 'data/ase543.json', accent: '#FF6584' },
+];
+
+let loadedCourses = [];
+let state = {};
+
+async function loadCourses() {
+  const results = await Promise.all(
+    COURSES.map(c => fetch(c.file).then(r => r.json()).catch(() => null))
+  );
+  loadedCourses = results.filter(Boolean).map((data, i) => ({
+    ...data,
+    color: COURSES[i].accent
+  }));
+  renderHome();
+}
+
+// ─────────────────────────────────────────────
+//  HOME
+// ─────────────────────────────────────────────
+function renderHome() {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = loadedCourses.map((c, idx) => `
+    <div class="course-card" style="--card-accent:${c.color}">
+      <div class="card-tag">${c.course}</div>
+      <div class="card-title">${c.title}</div>
+      <div class="card-desc">Test your knowledge with ${c.questions.length} questions covering all major topics.</div>
+      <div class="card-meta">
+        <div class="meta-item">
+          <span class="meta-val">${c.questions.length}</span>
+          <span class="meta-label">Questions</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-val">${c.questions.filter(q=>q.type==='tf').length}</span>
+          <span class="meta-label">True/False</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-val">${c.questions.filter(q=>q.type==='mcq').length}</span>
+          <span class="meta-label">Multiple Choice</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-mode primary" onclick="startQuiz(${idx},'all')">📝 Full Quiz</button>
+        <button class="btn-mode" onclick="startQuiz(${idx},'tf')">T/F Only</button>
+        <button class="btn-mode" onclick="startQuiz(${idx},'mcq')">MCQ Only</button>
+        <button class="btn-mode" onclick="startQuiz(${idx},'random25')">Random 25</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────────
+//  QUIZ ENGINE
+// ─────────────────────────────────────────────
+function startQuiz(courseIdx, mode) {
+  const course = loadedCourses[courseIdx];
+  let qs = [...course.questions];
+
+  if (mode === 'tf')  qs = qs.filter(q => q.type === 'tf');
+  if (mode === 'mcq') qs = qs.filter(q => q.type === 'mcq');
+  if (mode === 'random25') {
+    shuffle(qs);
+    qs = qs.slice(0, 25);
+  }
+
+  shuffle(qs);
+
+  state = {
+    course,
+    mode,
+    questions: qs,
+    idx: 0,
+    correct: 0,
+    wrong: 0,
+    answered: false,
+    history: [],
+  };
+
+  document.getElementById('tb-course').textContent = course.course + ' · ' + course.title;
+  document.getElementById('tb-mode').textContent = modeLabel(mode);
+
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function modeLabel(m) {
+  return { all:'Full Quiz', tf:'True / False', mcq:'Multiple Choice', random25:'Random 25' }[m] || m;
+}
+
+function renderQuestion() {
+  const { questions, idx, correct, wrong } = state;
+  const q = questions[idx];
+
+  // topbar counter
+  document.getElementById('tb-counter').textContent = `${idx + 1} / ${questions.length}`;
+
+  // progress
+  document.getElementById('progress-fill').style.width = `${((idx) / questions.length) * 100}%`;
+
+  // score pill
+  document.getElementById('sp-correct').textContent = `✓ ${correct}`;
+  document.getElementById('sp-wrong').textContent = `✗ ${wrong}`;
+
+  state.answered = false;
+
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `
+    <div class="q-number">Question ${idx + 1}</div>
+    <div class="q-text">${formatCode(q.question)}</div>
+    <div id="choices"></div>
+    <div id="feedback"></div>
+  `;
+
+  const choices = document.getElementById('choices');
+
+  if (q.type === 'tf') {
+    choices.innerHTML = `
+      <div class="tf-row">
+        <button class="tf-btn" onclick="answerTF('true')">TRUE</button>
+        <button class="tf-btn" onclick="answerTF('false')">FALSE</button>
+      </div>`;
+  } else {
+    const letters = ['A','B','C','D','E','F'];
+    choices.innerHTML = `<div class="options-list">${
+      q.options.map((opt, i) => `
+        <button class="option-btn" onclick="answerMCQ(${i})">
+          <span class="option-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>`).join('')
+    }</div>`;
+  }
+}
+
+function formatCode(text) {
+  return text.replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function answerTF(val) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.idx];
+  const isCorrect = val === q.answer;
+  updateScore(isCorrect, val, q.answer);
+
+  const buttons = document.querySelectorAll('.tf-btn');
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    const btnVal = btn.textContent.toLowerCase() === 'true' ? 'true' : 'false';
+    if (btnVal === q.answer) btn.classList.add('correct');
+    else if (btnVal === val && !isCorrect) btn.classList.add('wrong');
+  });
+
+  showFeedback(isCorrect, q.explanation);
+}
+
+function answerMCQ(idx) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.idx];
+  const isCorrect = idx === q.answer;
+  updateScore(isCorrect, idx, q.answer);
+
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  showFeedback(isCorrect, q.explanation);
+}
+
+function updateScore(isCorrect, userAns, correctAns) {
+  const q = state.questions[state.idx];
+  if (isCorrect) state.correct++;
+  else state.wrong++;
+
+  state.history.push({
+    question: q.question,
+    correct: isCorrect,
+    userAnswer: formatAnswer(q, userAns),
+    correctAnswer: formatAnswer(q, correctAns),
+  });
+
+  document.getElementById('sp-correct').textContent = `✓ ${state.correct}`;
+  document.getElementById('sp-wrong').textContent = `✗ ${state.wrong}`;
+}
+
+function formatAnswer(q, ans) {
+  if (q.type === 'tf') return ans === 'true' ? 'True' : 'False';
+  return q.options ? q.options[ans] : ans;
+}
+
+function showFeedback(isCorrect, explanation) {
+  const fb = document.getElementById('feedback');
+  fb.innerHTML = `
+    <div class="explanation-box">
+      <strong>${isCorrect ? '✓ Correct!' : '✗ Incorrect'}</strong> — ${explanation}
+    </div>
+    <button class="btn-next" onclick="nextQuestion()">${
+      state.idx + 1 < state.questions.length ? 'Next Question →' : 'See Results 🏁'
+    }</button>
+  `;
+}
+
+function nextQuestion() {
+  state.idx++;
+  if (state.idx >= state.questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+    document.getElementById('quiz-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// ─────────────────────────────────────────────
+//  RESULTS
+// ─────────────────────────────────────────────
+function showResults() {
+  const { correct, questions, history } = state;
+  const total = questions.length;
+  const pct = Math.round((correct / total) * 100);
+  const grade = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+  const msg = pct >= 90 ? 'Outstanding!' : pct >= 75 ? 'Great work!' : pct >= 60 ? 'Keep studying!' : 'Review the material!';
+
+  const missed = history.filter(h => !h.correct);
+
+  document.getElementById('results-inner').innerHTML = `
+    <div class="results-grade">${pct}%</div>
+    <div class="results-label">${grade} · ${msg}</div>
+    <div class="results-sub">${correct} correct out of ${total} questions</div>
+    <div class="results-stats">
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--correct)">${correct}</div>
+        <div class="stat-label">Correct</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:var(--wrong)">${total - correct}</div>
+        <div class="stat-label">Wrong</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">${total}</div>
+        <div class="stat-label">Total</div>
+      </div>
+    </div>
+    <div class="results-actions">
+      <button class="btn-primary" onclick="retryQuiz()">↺ Retry</button>
+      <button class="btn-secondary" onclick="goHome()">← All Courses</button>
+    </div>
+    ${missed.length > 0 ? `
+    <div class="review-section">
+      <div class="review-title">Review Missed Questions (${missed.length})</div>
+      ${missed.map(h => `
+        <div class="review-item r-wrong">
+          <div class="review-q">${h.question}</div>
+          <div class="review-ans">
+            <span class="r-your">Your answer: ${h.userAnswer}</span>
+            <span class="r-correct-ans">Correct: ${h.correctAnswer}</span>
+          </div>
+        </div>`).join('')}
+    </div>` : '<div style="color:var(--correct);margin-top:24px;font-weight:700">🎉 Perfect Score! No missed questions.</div>'}
+  `;
+
+  showScreen('results');
+}
+
+function retryQuiz() {
+  const { course } = state;
+  const courseIdx = loadedCourses.indexOf(course);
+  startQuiz(courseIdx, state.mode);
+}
+
+// ─────────────────────────────────────────────
+//  UTILS
+// ─────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  showScreen('home');
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+loadCourses();
+</script>
+</body>
+</html>
